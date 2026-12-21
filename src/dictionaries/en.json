@@ -1,0 +1,59 @@
+{
+    
+  "meta": {
+    "title": "KBA Designs & Prints — Simplicity with Creativity",
+    "description": "Creative design, quality printing and smart digital solutions in one place, in Yaoundé."
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "work": "Our work",
+    "about": "About",
+    "contact": "Contact",
+    "quote": "Get a quote",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "hero": {
+    "tagline": "Design · Print · Branding",
+    "title1": "Ideas that make ",
+    "title2": "your brand shine",
+    "text": "Creative design, quality printing and smart digital solutions in one place, in Yaoundé.",
+    "cta1": "Get a quote",
+    "cta2": "Our services"
+  },
+    "services": {
+    "title": "Our Services",
+    "subtitle": "Creative and digital solutions to bring your projects to life.",
+    "items": [
+      {
+        "title": "Printing and Photocopying",
+        "description": "Digital printing, photocopying, scanning, binding and document finishing."
+      },
+      {
+        "title": "Custom Textile and Promotional Items",
+        "description": "Customized T-shirts, polos, mugs, caps and promotional products."
+      },
+      {
+        "title": "Graphic Design and Branding",
+        "description": "Logo creation, posters, flyers, business cards and visual identities."
+      },
+      {
+        "title": "Web and Mobile App Development",
+        "description": "Modern website design and mobile application development."
+      },
+      {
+        "title": "Artificial Intelligence and Automation",
+        "description": "Smart solutions to automate tasks and improve your productivity."
+      },
+      {
+        "title": "Cybersecurity",
+        "description": "Protection of digital systems, data and infrastructures."
+      },
+      {
+        "title": "SEO and Social Media Ads",
+        "description": "Improve your Google visibility and run advertising campaigns on social media."
+      }
+    ]
+  }
+}

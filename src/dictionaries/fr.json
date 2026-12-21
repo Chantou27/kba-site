@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "KBA Designs & Prints — Simplicity with Creativity",
+    "description": "Design créatif, impression de qualité et solutions numériques intelligentes à Yaoundé."
+  },
+  "nav": {
+    "home": "Accueil",
+    "services": "Services",
+    "work": "Réalisations",
+    "about": "À propos",
+    "contact": "Contact",
+    "quote": "Demander un devis",
+    "menu": "Menu",
+    "close": "Fermer"
+  },
+  "hero": {
+    "tagline": "Design · Impression · Branding",
+    "title1": "Des idées qui font ",
+    "title2": "briller votre marque",
+    "text": "Design créatif, impression de qualité et solutions numériques intelligentes au même endroit, à Yaoundé.",
+    "cta1": "Demander un devis",
+    "cta2": "Nos services"
+  },
+    "services": {
+    "title": "Nos services",
+    "subtitle": "Des solutions créatives et numériques pour donner vie à vos projets.",
+    "items": [
+      {
+        "title": "Impression et photocopie",
+        "description": "Impression numérique, photocopie, scan, reliure et finition de documents."
+      },
+      {
+        "title": "Textile et objets personnalisés",
+        "description": "Personnalisation de t-shirts, polos, mugs, casquettes et objets publicitaires."
+      },
+      {
+        "title": "Design graphique et branding",
+        "description": "Création de logos, affiches, flyers, cartes de visite et identités visuelles."
+      },
+      {
+        "title": "Développement web et applications mobiles",
+        "description": "Conception de sites web modernes et développement d'applications mobiles."
+      },
+      {
+        "title": "Intelligence artificielle et automatisation",
+        "description": "Solutions intelligentes pour automatiser les tâches et améliorer votre productivité."
+      },
+      {
+        "title": "Cybersécurité",
+        "description": "Protection des systèmes, des données et des infrastructures numériques."
+      },
+      {
+        "title": "SEO et Social Media Ads",
+        "description": "Optimisation de votre visibilité sur Google et campagnes publicitaires sur les réseaux sociaux."
+      }
+    ]
+  }
+}

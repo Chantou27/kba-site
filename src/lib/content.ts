@@ -1,0 +1,240 @@
+import type { Locale } from "./i18n";
+
+type Testimonial = { name: string; role: string; text: string };
+
+const fr = {
+  serviceOptions: [
+    "Impression & supports",
+    "Textile & objets personnalisés",
+    "Design & branding",
+    "Sites web & applications",
+    "Automatisation par l'IA",
+    "Cybersécurité",
+    "SEO & publicité en ligne",
+  ],
+
+  advantages: {
+    title: "Pourquoi choisir KBA Designs & Prints",
+    subtitle: "Design, impression et solutions numériques réunis au même endroit.",
+    items: [
+      { title: "Tout au même endroit", text: "Design créatif, impression de qualité et solutions numériques : un seul interlocuteur pour tout votre projet." },
+      { title: "Une identité claire", text: "Nous donnons à votre marque une identité visuelle cohérente, du logo aux supports imprimés." },
+      { title: "Des supports qui se remarquent", text: "T-shirts, bâches, badges, flyers : des supports personnalisés qui valorisent votre image à chaque occasion." },
+      { title: "Des solutions numériques intelligentes", text: "Sites web, applications et automatisation par l'IA pour gagner du temps et mieux présenter vos services." },
+      { title: "Simple et créatif", text: "Simplicity with Creativity : un accompagnement simple, des idées qui font briller votre marque." },
+      { title: "Un devis sur mesure", text: "Chaque projet est unique. Décrivez-nous votre besoin et recevez une proposition adaptée." },
+    ],
+  },
+
+  faq: {
+    title: "Questions fréquentes",
+    subtitle: "Les réponses aux questions que l'on nous pose le plus souvent.",
+    items: [
+      { q: "Qu'est-ce que KBA Designs & Prints ?", a: "KBA Designs & Prints est une structure basée à Yaoundé qui réunit design créatif, impression de qualité et solutions numériques intelligentes." },
+      { q: "Quels services proposez-vous ?", a: "Impression, photocopie et scan ; t-shirts, casquettes, sacs, étiquettes, badges, bâches et signalétique ; design graphique et branding ; création de sites web et applications ; automatisation par l'IA ; cybersécurité ; SEO et publicité sur les réseaux sociaux." },
+      { q: "Comment obtenir un devis ?", a: "Remplissez le formulaire « Demander un devis » ou écrivez-nous sur WhatsApp en décrivant votre projet. Nous revenons vers vous avec une proposition adaptée." },
+      { q: "Les prix sont-ils affichés sur le site ?", a: "Chaque projet est différent (quantité, format, finition, délai). Les tarifs sont donc établis sur devis, après avoir compris votre besoin." },
+      { q: "Pouvez-vous créer mon logo et l'imprimer ?", a: "Oui. Le design graphique (logos, flyers, affiches, brochures) et l'impression sont réunis chez KBA, ce qui simplifie votre projet du début à la fin." },
+      { q: "Accompagnez-vous les lancements d'entreprise et les événements ?", a: "Oui. Lancement d'entreprise, promotion d'un événement ou modernisation de votre identité : nous vous aidons à communiquer avec professionnalisme et créativité." },
+    ],
+  },
+
+  // Ajoutez ici de VRAIS avis de clients. Tant que la liste est vide, la section n'apparaît pas.
+  // Exemple : { name: "Nom du client", role: "Entreprise / fonction", text: "Son avis…" },
+  testimonials: {
+    title: "Ils nous font confiance",
+    subtitle: "Ce que disent nos clients.",
+    items: [] as Testimonial[],
+  },
+
+  quote: {
+    pageTitle: "Demander un devis",
+    pageSubtitle: "Dites-nous ce dont vous avez besoin, nous vous répondons avec une proposition adaptée.",
+    steps: ["Services", "Projet", "Coordonnées"],
+    step1Title: "Quels services vous intéressent ?",
+    step1Hint: "Choisissez un ou plusieurs services.",
+    step2Title: "Parlez-nous de votre projet",
+    description: "Description du projet",
+    descriptionPh: "Ex. : 50 t-shirts personnalisés pour un événement en janvier…",
+    quantity: "Quantité (facultatif)",
+    date: "Date souhaitée (facultatif)",
+    step3Title: "Vos coordonnées",
+    name: "Nom complet",
+    phone: "Téléphone / WhatsApp",
+    email: "E-mail (facultatif)",
+    next: "Continuer",
+    back: "Retour",
+    recap: "Récapitulatif",
+    sendWa: "Envoyer sur WhatsApp",
+    sendMail: "Envoyer par e-mail",
+    privacy: "Vos informations servent uniquement à préparer votre devis.",
+    sentTitle: "Votre message est prêt !",
+    sentText: "WhatsApp (ou votre messagerie) vient de s'ouvrir avec votre demande. Il ne vous reste qu'à l'envoyer.",
+    again: "Faire une autre demande",
+    errors: {
+      service: "Choisissez au moins un service.",
+      description: "Décrivez brièvement votre projet.",
+      name: "Indiquez votre nom.",
+      phone: "Indiquez un numéro de téléphone valide.",
+    },
+    msg: {
+      intro: "Bonjour KBA Designs & Prints, je souhaite un devis.",
+      services: "Services",
+      project: "Projet",
+      quantity: "Quantité",
+      date: "Date souhaitée",
+      name: "Nom",
+      phone: "Téléphone",
+      email: "E-mail",
+      subject: "Demande de devis",
+    },
+  },
+
+  work: {
+    pageTitle: "Nos réalisations",
+    pageSubtitle: "Un aperçu de ce que nous créons pour nos clients.",
+    all: "Tout",
+    emptyTitle: "Nos réalisations arrivent bientôt",
+    emptyText: "Nous préparons une sélection de projets. En attendant, parlez-nous du vôtre.",
+    placeholder: "Photo à venir",
+    noneInCategory: "Aucun projet dans cette catégorie pour le moment.",
+    cta: "Demander un devis",
+  },
+
+  contact: {
+    pageTitle: "Contactez-nous",
+    pageSubtitle: "Une question, un projet ? Écrivez-nous, nous vous répondons.",
+    infoTitle: "Nos coordonnées",
+    address: "Adresse",
+    phones: "Téléphones",
+    email: "E-mail",
+    whatsapp: "Discuter sur WhatsApp",
+    formTitle: "Envoyez-nous un message",
+    name: "Votre nom",
+    message: "Votre message",
+    messagePh: "Dites-nous comment nous pouvons vous aider…",
+    sendWa: "Envoyer sur WhatsApp",
+    sendMail: "Envoyer par e-mail",
+    errors: { name: "Indiquez votre nom.", message: "Écrivez votre message." },
+    msg: { intro: "Bonjour KBA Designs & Prints,", from: "Message de", subject: "Message depuis le site" },
+  },
+};
+
+const en: typeof fr = {
+  serviceOptions: [
+    "Printing & materials",
+    "Textile & custom items",
+    "Design & branding",
+    "Websites & applications",
+    "AI automation",
+    "Cybersecurity",
+    "SEO & online advertising",
+  ],
+
+  advantages: {
+    title: "Why choose KBA Designs & Prints",
+    subtitle: "Design, printing and digital solutions in one place.",
+    items: [
+      { title: "Everything in one place", text: "Creative design, quality printing and digital solutions: a single contact for your whole project." },
+      { title: "A clear identity", text: "We give your brand a consistent visual identity, from the logo to printed materials." },
+      { title: "Materials that stand out", text: "T-shirts, banners, badges, flyers: custom materials that showcase your image on every occasion." },
+      { title: "Smart digital solutions", text: "Websites, applications and AI automation to save time and present your services better." },
+      { title: "Simple and creative", text: "Simplicity with Creativity: simple support and ideas that make your brand shine." },
+      { title: "A tailor-made quote", text: "Every project is unique. Tell us what you need and receive a proposal that fits." },
+    ],
+  },
+
+  faq: {
+    title: "Frequently asked questions",
+    subtitle: "Answers to the questions we are asked most often.",
+    items: [
+      { q: "What is KBA Designs & Prints?", a: "KBA Designs & Prints is a business based in Yaoundé that brings together creative design, quality printing and smart digital solutions." },
+      { q: "What services do you offer?", a: "Printing, photocopying and scanning; T-shirts, caps, bags, labels, badges, banners and signage; graphic design and branding; website and application creation; AI automation; cybersecurity; SEO and social media advertising." },
+      { q: "How do I get a quote?", a: "Fill in the “Get a quote” form or message us on WhatsApp describing your project. We will come back to you with a tailored proposal." },
+      { q: "Are prices shown on the website?", a: "Every project is different (quantity, format, finish, deadline). Prices are therefore set by quote, once we understand your needs." },
+      { q: "Can you create my logo and print it?", a: "Yes. Graphic design (logos, flyers, posters, brochures) and printing are combined at KBA, which simplifies your project from start to finish." },
+      { q: "Do you support business launches and events?", a: "Yes. Whether it is a business launch, an event promotion or a refresh of your identity, we help you communicate with professionalism and creativity." },
+    ],
+  },
+
+  testimonials: {
+    title: "They trust us",
+    subtitle: "What our customers say.",
+    items: [],
+  },
+
+  quote: {
+    pageTitle: "Get a quote",
+    pageSubtitle: "Tell us what you need and we will reply with a tailored proposal.",
+    steps: ["Services", "Project", "Contact"],
+    step1Title: "Which services are you interested in?",
+    step1Hint: "Choose one or more services.",
+    step2Title: "Tell us about your project",
+    description: "Project description",
+    descriptionPh: "E.g. 50 custom T-shirts for an event in January…",
+    quantity: "Quantity (optional)",
+    date: "Desired date (optional)",
+    step3Title: "Your contact details",
+    name: "Full name",
+    phone: "Phone / WhatsApp",
+    email: "E-mail (optional)",
+    next: "Continue",
+    back: "Back",
+    recap: "Summary",
+    sendWa: "Send on WhatsApp",
+    sendMail: "Send by e-mail",
+    privacy: "Your information is only used to prepare your quote.",
+    sentTitle: "Your message is ready!",
+    sentText: "WhatsApp (or your mail app) has just opened with your request. All that is left is to send it.",
+    again: "Make another request",
+    errors: {
+      service: "Choose at least one service.",
+      description: "Briefly describe your project.",
+      name: "Enter your name.",
+      phone: "Enter a valid phone number.",
+    },
+    msg: {
+      intro: "Hello KBA Designs & Prints, I would like a quote.",
+      services: "Services",
+      project: "Project",
+      quantity: "Quantity",
+      date: "Desired date",
+      name: "Name",
+      phone: "Phone",
+      email: "E-mail",
+      subject: "Quote request",
+    },
+  },
+
+  work: {
+    pageTitle: "Our work",
+    pageSubtitle: "A glimpse of what we create for our customers.",
+    all: "All",
+    emptyTitle: "Our work is coming soon",
+    emptyText: "We are preparing a selection of projects. In the meantime, tell us about yours.",
+    placeholder: "Photo coming soon",
+    noneInCategory: "No projects in this category yet.",
+    cta: "Get a quote",
+  },
+
+
+  contact: {
+    pageTitle: "Contact us",
+    pageSubtitle: "A question, a project? Write to us and we will get back to you.",
+    infoTitle: "Our details",
+    address: "Address",
+    phones: "Phones",
+    email: "E-mail",
+    whatsapp: "Chat on WhatsApp",
+    formTitle: "Send us a message",
+    name: "Your name",
+    message: "Your message",
+    messagePh: "Tell us how we can help you…",
+    sendWa: "Send on WhatsApp",
+    sendMail: "Send by e-mail",
+    errors: { name: "Enter your name.", message: "Write your message." },
+    msg: { intro: "Hello KBA Designs & Prints,", from: "Message from", subject: "Message from the website" },
+  },
+};
+
+export const content: Record<Locale, typeof fr> = { fr, en };
