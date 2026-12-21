@@ -1,39 +1,18 @@
+import Image from "next/image";
 import type { Dictionary } from "@/lib/i18n";
+import { serviceDetailImages, serviceImages } from "@/lib/services-data";
 
 type ServicesProps = {
   services: Dictionary["services"];
 };
 
-const icons = ["🖨️", "👕", "🎨", "💻", "🤖", "🔒", "📈"];
-
 export default function Services({ services }: ServicesProps) {
   return (
-    <section
-      id="services"
-      className="relative overflow-hidden bg-card py-20 md:py-28"
-    >
-      {/* Couche image légèrement floutée */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 scale-105 bg-no-repeat item-end"
-        style={{
-          backgroundImage: "url('/images/men.png')",
-          backgroundSize: "0px auto",
-          backgroundPosition: "center top",
-          filter: "blur(3px)",
-        }}
-      />
-
-      {/* Voile très léger optionnel pour garder le texte lisible */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-white/25"
-      />
-
-      <div className="relative z-10 mx-auto max-w-6xl px-4">
+    <section id="services" className="bg-card px-4 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl">
         <div className="mb-12 text-center">
           <p className="mb-3 text-sm font-bold uppercase tracking-widest text-magenta">
-            KBA Designs &amp; Prints
+            KBA Designs & Prints
           </p>
 
           <h2 className="text-3xl font-extrabold md:text-5xl">
@@ -49,19 +28,27 @@ export default function Services({ services }: ServicesProps) {
           {services.items.map((item, index) => (
             <article
               key={item.title}
-              className="group rounded-2xl border border-white/10 bg-gradient-to-br from-violet via-magenta to-bordeaux p-7 text-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-magenta/40 lg:last:col-start-2"
+              className="group overflow-hidden rounded-[3rem] border border-white/10 bg-gradient-to-br from-[#4b2d73] via-[#6e2f6b] to-[#5e2a3b] text-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-magenta/40 lg:last:col-start-2"
             >
-              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 text-3xl backdrop-blur transition group-hover:scale-110">
-                <span aria-hidden="true">{icons[index]}</span>
+              <div className="relative h-44 w-full">
+                <Image
+                  src={serviceDetailImages[index]}
+                  alt={item.title}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                />
               </div>
 
-              <h3 className="mb-3 text-xl font-bold transition group-hover:text-or">
-                {item.title}
-              </h3>
+              <div className="p-7">
+                <h3 className="mb-3 text-xl font-bold transition group-hover:text-or">
+                  {item.title}
+                </h3>
 
-              <p className="leading-relaxed text-white/85">
-                {item.description}
-              </p>
+                <p className="leading-relaxed text-white/85">
+                  {item.description}
+                </p>
+              </div>
             </article>
           ))}
         </div>

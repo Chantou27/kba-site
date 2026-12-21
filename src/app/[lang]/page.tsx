@@ -62,6 +62,8 @@ export default async function Home({
 
       <Testimonials lang={lang} />
       <Faq lang={lang} />
+
+      
     </>
   );
 }

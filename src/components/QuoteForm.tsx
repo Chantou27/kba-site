@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { content } from "@/lib/content";
 import { mailtoLink, whatsappLink } from "@/lib/contact";
 import type { Locale } from "@/lib/i18n";
@@ -19,6 +19,15 @@ export function QuoteForm({ lang }: { lang: Locale }) {
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
 
+    // Date minimale =  chantou pour les datedemain (au moins 24 h), à l'heure locale du visiteur
+  const [minDate, setMinDate] = useState("");
+  useEffect(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    setMinDate(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`);
+  }, []);
+
   function toggle(i: number) {
     setSelected((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]));
   }
@@ -26,6 +35,11 @@ export function QuoteForm({ lang }: { lang: Locale }) {
   function validate(s: number): string {
     if (s === 0 && selected.length === 0) return t.errors.service;
     if (s === 1 && details.description.trim().length < 3) return t.errors.description;
+
+        if (s === 1 && details.date && minDate && details.date < minDate)
+      return lang === "fr"
+        ? "La date de livraison doit être au moins 24 h après aujourd'hui (à partir de demain)."
+        : "The delivery date must be at least 24 hours from now (tomorrow or later).";
     if (s === 2) {
       if (contact.name.trim().length < 2) return t.errors.name;
       if (contact.phone.replace(/\D/g, "").length < 8) return t.errors.phone;
@@ -148,7 +162,7 @@ export function QuoteForm({ lang }: { lang: Locale }) {
             </div>
             <div>
               <label htmlFor="q-date" className="mb-1.5 block text-sm font-semibold">{t.date}</label>
-              <input id="q-date" type="date" value={details.date}
+              <input id="q-date" type="date" min={minDate || undefined} value={details.date}
                 onChange={(e) => setDetails({ ...details, date: e.target.value })} className={inputClass} />
             </div>
           </div>
