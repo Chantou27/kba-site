@@ -4,6 +4,8 @@ import { isLocale } from "@/lib/i18n";
 import { content } from "@/lib/content";
 import { PageHero } from "@/components/PageHero";
 import { Gallery } from "@/components/Gallery";
+import { CaseStudies } from "@/components/CaseStudies";
+
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -21,6 +23,7 @@ export default async function WorkPage({ params }: { params: Promise<{ lang: str
       <PageHero title={t.pageTitle} subtitle={t.pageSubtitle} />
       <section className="mx-auto max-w-6xl px-4 py-12 md:py-16">
         <Gallery lang={lang} />
+        <CaseStudies lang={lang} />
       </section>
     </>
   );

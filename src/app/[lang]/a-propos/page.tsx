@@ -21,7 +21,7 @@ const texts = {
       { t: "Qualité", d: "Un soin particulier apporté à chaque impression et à chaque détail." },
       { t: "Proximité", d: "Une équipe disponible, joignable facilement par WhatsApp, téléphone ou en atelier." },
     ],
-    cta: "Demander un devis", ctaTitle: "Travaillons ensemble",
+    cta: "Commencer mon projet", ctaTitle: "Travaillons ensemble",
   },
   en: {
     title: "About KBA Designs & Prints",
@@ -38,7 +38,7 @@ const texts = {
       { t: "Quality", d: "Special care given to every print and every detail." },
       { t: "Proximity", d: "A team that is easy to reach by WhatsApp, phone or in our workshop." },
     ],
-    cta: "Get a quote", ctaTitle: "Let's work together",
+    cta: "Get Started", ctaTitle: "Let's work together",
   },
 };
 

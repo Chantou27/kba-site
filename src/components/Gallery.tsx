@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { ProjectCarousel } from "@/components/ProjectCarousel";
 import Link from "next/link";
 import { content } from "@/lib/content";
 import { projects } from "@/lib/projects";
@@ -50,23 +50,25 @@ export function Gallery({ lang }: { lang: Locale }) {
           <button key={name} type="button" onClick={() => setFilter(i)} className={chip(filter === i)}>{name}</button>
         ))}
       </div>
-
       {visible.length === 0 ? (
         <p className="py-10 text-center text-muted">{t.noneInCategory}</p>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((p) => (
-            <figure key={p.id} className="group overflow-hidden rounded-2xl border border-line bg-card">
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <Image src={p.image} alt={p.title[lang]} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition duration-500 group-hover:scale-105" />
-              </div>
-              <figcaption className="p-4">
-                <p className="font-bold">{p.title[lang]}</p>
-                <p className="text-sm text-muted">{categories[p.category]}</p>
-              </figcaption>
-            </figure>
-          ))}
+        <div className="space-y-12">
+          {categories.map((name, i) => {
+            const items = visible.filter((p) => p.category === i);
+            if (items.length === 0) return null;
+            return (
+              <section key={name}>
+                <h2 className="mb-4 text-xl font-extrabold">{name}</h2>
+                <ProjectCarousel
+                  items={items.map((p) => ({ id: p.id, image: p.image, title: p.title[lang] }))}
+                  prevLabel={lang === "fr" ? "Précédent" : "Previous"}
+                  nextLabel={lang === "fr" ? "Suivant" : "Next"}
+                  closeLabel={lang === "fr" ? "Fermer" : "Close"}
+                />
+              </section>
+            );
+          })}
         </div>
       )}
     </div>

@@ -150,7 +150,7 @@ const en: typeof fr = {
     items: [
       { q: "What is KBA Designs & Prints?", a: "KBA Designs & Prints is a business based in Yaoundé that brings together creative design, quality printing and smart digital solutions." },
       { q: "What services do you offer?", a: "Printing, photocopying and scanning; T-shirts, caps, bags, labels, badges, banners and signage; graphic design and branding; website and application creation; AI automation; cybersecurity; SEO and social media advertising." },
-      { q: "How do I get a quote?", a: "Fill in the “Get a quote” form or message us on WhatsApp describing your project. We will come back to you with a tailored proposal." },
+      { q: "How do I Request an Estimate?", a: "Fill in the “Request an Estimate” form or message us on WhatsApp describing your project. We will come back to you with a tailored proposal." },
       { q: "Are prices shown on the website?", a: "Every project is different (quantity, format, finish, deadline). Prices are therefore set by quote, once we understand your needs." },
       { q: "Can you create my logo and print it?", a: "Yes. Graphic design (logos, flyers, posters, brochures) and printing are combined at KBA, which simplifies your project from start to finish." },
       { q: "Do you support business launches and events?", a: "Yes. Whether it is a business launch, an event promotion or a refresh of your identity, we help you communicate with professionalism and creativity." },
@@ -164,7 +164,7 @@ const en: typeof fr = {
   },
 
   quote: {
-    pageTitle: "Get a quote",
+    pageTitle: "Request an Estimate",
     pageSubtitle: "Tell us what you need and we will reply with a tailored proposal.",
     steps: ["Services", "Project", "Contact"],
     step1Title: "Which services are you interested in?",
@@ -214,7 +214,7 @@ const en: typeof fr = {
     emptyText: "We are preparing a selection of projects. In the meantime, tell us about yours.",
     placeholder: "Photo coming soon",
     noneInCategory: "No projects in this category yet.",
-    cta: "Get a quote",
+    cta: "Request an Estimate",
   },
 
 

@@ -1,15 +1,15 @@
 {
   "meta": {
-    "title": "KBA Designs & Prints — Simplicity with Creativity",
-    "description": "Design créatif, impression de qualité et solutions numériques intelligentes à Yaoundé."
+    "title": "KBA Designs & Prints | Design, impression et branding à Yaoundé" ,
+    "description": "Agence de design, d'impression et de branding à Yaoundé : cartes de visite, flyers, bâches, t-shirts personnalisés, logos, sites web et visibilité en ligne."
   },
   "nav": {
     "home": "Accueil",
     "services": "Services",
-    "work": "Réalisations",
+    "work": "Portfolio",
     "about": "À propos",
     "contact": "Contact",
-    "quote": "Demander un devis",
+    "quote": "Commencer mon projet",
     "menu": "Menu",
     "close": "Fermer"
   },
@@ -17,8 +17,8 @@
     "tagline": "Design · Impression · Branding",
     "title1": "Des idées qui font ",
     "title2": "briller votre marque",
-    "text": "Design créatif, impression de qualité et solutions numériques intelligentes au même endroit, à Yaoundé.",
-    "cta1": "Demander un devis",
+    "text": "Du design à l'impression, tout est réalisé au même endroit, à Yaoundé : un seul interlocuteur, une estimation adaptée à votre projet.",
+    "cta1": "Commencer mon projet",
     "cta2": "Nos services"
   },
     "services": {

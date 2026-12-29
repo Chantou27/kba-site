@@ -4,11 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n";
 import { servicesDetail } from "@/lib/services-data";
+import { cta } from "@/lib/labels";
 import { PageHero } from "@/components/PageHero";
 
 const texts = {
-  fr: { title: "Nos services", subtitle: "Impression, design, branding et solutions numériques : tout au même endroit.", cta: "Demander un devis", ctaTitle: "Un projet en tête ?", ctaText: "Parlez-nous de votre idée, nous vous répondons rapidement." },
-  en: { title: "Our services", subtitle: "Printing, design, branding and digital solutions: all in one place.", cta: "Get a quote", ctaTitle: "A project in mind?", ctaText: "Tell us about your idea, we will reply quickly." },
+  fr: { title: "Nos services", subtitle: "Impression, design, branding et solutions numériques : tout au même endroit.", ctaTitle: "Un projet en tête ?", ctaText: "Parlez-nous de votre idée, nous vous répondons rapidement." },
+  en: { title: "Our services", subtitle: "Printing, design, branding and digital solutions: all in one place.", ctaTitle: "A project in mind?", ctaText: "Tell us about your idea, we will reply quickly." },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 export default async function ServicesPage({ params }: { params: Promise<{ lang: string }> }) {
-  const { lang } = await params;Link
+  const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = texts[lang];
 
@@ -39,17 +40,20 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
                   <li key={p} className="flex gap-2"><span className="font-bold text-magenta">✓</span>{p}</li>
                 ))}
               </ul>
+              <Link href={`/${lang}/services/${s.slug}`} className="mr-3 mt-7 inline-block rounded-full border border-line px-7 py-3 text-sm font-bold transition hover:border-magenta">
+                {cta[lang].details}
+              </Link>
               <Link href={`/${lang}/devis`} className="mt-7 inline-block rounded-full bg-gradient-to-r from-violet to-magenta px-7 py-3 text-sm font-bold text-white shadow transition hover:scale-105">
-                {t.cta}
+                {cta[lang].start}
               </Link>
             </div>
           </article>
         ))}
 
-        <div className="rounded-[2rem] bg-gradient-to-br from-violet via-magenta to-bordeaux p-10 text-center text-white">
+        <div className="rounded-[2rem] bg-gradient-to-br from-[#4b2d73] via-[#6e2f6b] to-[#5e2a3b] p-10 text-center text-white">
           <h2 className="text-2xl font-extrabold">{t.ctaTitle}</h2>
           <p className="mx-auto mt-2 max-w-md text-white/85">{t.ctaText}</p>
-          <Link href={`/${lang}/devis`} className="mt-6 inline-block rounded-full bg-or px-8 py-3 text-sm font-bold text-black transition hover:scale-105">{t.cta}</Link>
+          <Link href={`/${lang}/devis`} className="mt-6 inline-block rounded-full bg-or px-8 py-3 text-sm font-bold text-black transition hover:scale-105">{cta[lang].start}</Link>
         </div>
       </section>
     </>

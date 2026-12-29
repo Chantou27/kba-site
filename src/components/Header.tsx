@@ -13,6 +13,7 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     { href: `/${lang}`, label: dict.nav.home },
     { href: `/${lang}/services`, label: dict.nav.services },
     { href: `/${lang}/realisations`, label: dict.nav.work },
+   { href: `/${lang}/blog`, label: "Blog" },
     { href: `/${lang}/a-propos`, label: dict.nav.about },
     { href: `/${lang}/contact`, label: dict.nav.contact },
   ];
@@ -37,7 +38,7 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             href="/devis"
             className="ml-2 rounded-full bg-gradient-to-r from-violet to-magenta px-6 py-2.5 font-semibold text-white shadow-md shadow-violet/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-magenta/30"
           >
-            Demander un devis
+            commencer mon projet
           </Link>
         </nav>
 
@@ -56,9 +57,7 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               {n.label}
             </Link>
           ))}
-          <div className="pt-2">
-            <LanguageSwitcher lang={lang} />
-          </div>
+          
         </nav>
       )}
     </header>

@@ -1,0 +1,348 @@
+// Articles du blog. Pour publier un article : copiez un bloc de la liste, changez le texte.
+// - slug : l'adresse de l'article (lettres minuscules, chiffres et tirets seulement)
+// - date : au format AAAA-MM-JJ
+// - service : le service lié (impression, textile, design, web, ia, cybersecurite, seo)
+// - blocks : { t: "h2", text } = intertitre, { t: "p", text } = paragraphe, { t: "ul", items } = liste
+
+export type Block =
+  | { t: "h2"; text: string }
+  | { t: "p"; text: string }
+  | { t: "ul"; items: string[] };
+
+export type PostContent = { title: string; description: string; blocks: Block[] };
+
+export type Post = {
+  slug: string;
+  date: string;
+  service: string;
+  fr: PostContent;
+  en: PostContent;
+};
+
+export const posts: Post[] = [
+  {
+    slug: "preparer-fichier-impression",
+    date: "2026-12-29",
+    service: "impression",
+    fr: {
+      title: "Préparer un fichier pour l'impression : les 5 points à vérifier",
+      description: "Format, fonds perdus, couleurs CMJN, résolution et polices : les points à vérifier avant d'envoyer un fichier à l'imprimeur pour éviter les mauvaises surprises.",
+      blocks: [
+        { t: "p", text: "Un beau visuel à l'écran ne donne pas toujours un beau résultat une fois imprimé. Quelques vérifications simples avant l'envoi évitent des retards et des reprises." },
+        { t: "h2", text: "1. Le bon format" },
+        { t: "p", text: "Créez votre fichier à la taille finale du support (par exemple A5 pour un flyer A5). Un fichier trop petit, étiré ensuite, sera flou." },
+        { t: "h2", text: "2. Les fonds perdus" },
+        { t: "p", text: "Si votre visuel va jusqu'au bord de la page, prévoyez environ 3 mm de marge supplémentaire autour. Cette zone est coupée à la finition et évite les liserés blancs sur les bords." },
+        { t: "h2", text: "3. Les couleurs en CMJN" },
+        { t: "p", text: "Les écrans affichent en RVB, l'impression utilise le CMJN. Travaillez en CMJN dès le départ : les couleurs très vives de l'écran peuvent paraître plus ternes sur papier." },
+        { t: "h2", text: "4. La résolution des images" },
+        { t: "p", text: "Pour une impression nette, visez 300 points par pouce (dpi) à la taille finale. Une image téléchargée sur un réseau social est en général trop petite pour être imprimée en grand." },
+        { t: "h2", text: "5. Les polices et la relecture" },
+        { t: "ul", items: ["Exportez en PDF pour que les polices soient intégrées, ou transformez les textes en courbes.", "Relisez tous les textes, numéros de téléphone et adresses.", "Validez l'épreuve (le bon à tirer) avant de lancer la production."] },
+        { t: "p", text: "Vous n'avez pas de graphiste ou vous hésitez sur le format ? Envoyez-nous votre idée : nous préparons le fichier avec vous." },
+      ],
+    },
+    en: {
+      title: "Preparing a file for printing: 5 things to check",
+      description: "Size, bleed, CMYK colours, resolution and fonts: what to check before sending a file to the printer to avoid unpleasant surprises.",
+      blocks: [
+        { t: "p", text: "A design that looks great on screen does not always look great once printed. A few simple checks before sending your file avoid delays and reprints." },
+        { t: "h2", text: "1. The right size" },
+        { t: "p", text: "Create your file at the final size of the item (for example A5 for an A5 flyer). A file that is too small and stretched afterwards will look blurry." },
+        { t: "h2", text: "2. Bleed" },
+        { t: "p", text: "If your design runs to the edge of the page, add about 3 mm of extra margin around it. That area is trimmed during finishing and prevents white lines at the edges." },
+        { t: "h2", text: "3. CMYK colours" },
+        { t: "p", text: "Screens display in RGB, printing uses CMYK. Work in CMYK from the start: very bright screen colours can look duller on paper." },
+        { t: "h2", text: "4. Image resolution" },
+        { t: "p", text: "For a sharp print, aim for 300 dots per inch (dpi) at final size. An image downloaded from social media is usually too small to be printed large." },
+        { t: "h2", text: "5. Fonts and proofreading" },
+        { t: "ul", items: ["Export to PDF so fonts are embedded, or convert text to outlines.", "Proofread all texts, phone numbers and addresses.", "Approve the proof before production starts."] },
+        { t: "p", text: "No designer, or unsure about the size? Send us your idea and we will prepare the file with you." },
+      ],
+    },
+  },
+  {
+    slug: "conseils-carte-de-visite",
+    date: "2026-12-29",
+    service: "impression",
+    fr: {
+      title: "Carte de visite : 5 conseils pour qu'elle serve vraiment",
+      description: "Informations essentielles, lisibilité, cohérence avec votre logo, papier et finition : 5 conseils pour une carte de visite professionnelle qui donne envie de vous appeler.",
+      blocks: [
+        { t: "p", text: "Une carte de visite est souvent le premier objet de votre entreprise que quelqu'un garde en main. Elle doit être claire, lisible et à votre image." },
+        { t: "h2", text: "1. Gardez l'essentiel" },
+        { t: "p", text: "Votre nom, votre activité, un numéro de téléphone ou WhatsApp, et une adresse e-mail. Ajoutez le site web ou l'adresse si c'est utile. Trop d'informations rendent la carte illisible." },
+        { t: "h2", text: "2. Soignez la lisibilité" },
+        { t: "p", text: "Choisissez une taille de texte confortable et un bon contraste entre le texte et le fond. Une carte jolie mais difficile à lire ne sert pas." },
+        { t: "h2", text: "3. Restez cohérent avec votre marque" },
+        { t: "p", text: "Utilisez le même logo, les mêmes couleurs et les mêmes polices que sur vos autres supports. Votre carte, votre site et vos affiches doivent se reconnaître au premier regard." },
+        { t: "h2", text: "4. Choisissez le papier et la finition" },
+        { t: "p", text: "Le papier et la finition changent le ressenti de la carte. Demandez conseil selon votre activité et l'impression que vous voulez donner." },
+        { t: "h2", text: "5. Relisez avant d'imprimer" },
+        { t: "p", text: "Vérifiez chaque chiffre de votre numéro et l'orthographe de votre adresse e-mail. Une erreur sur une carte imprimée en quantité coûte cher." },
+        { t: "p", text: "Besoin d'une carte de visite créée de A à Z ? Parlez-nous de votre activité, nous vous proposons un design et une estimation." },
+      ],
+    },
+    en: {
+      title: "Business cards: 5 tips to make them work",
+      description: "Essential information, readability, consistency with your logo, paper and finish: 5 tips for a professional business card that makes people want to call you.",
+      blocks: [
+        { t: "p", text: "A business card is often the first item from your company that someone keeps in their hand. It should be clear, readable and true to your image." },
+        { t: "h2", text: "1. Keep to the essentials" },
+        { t: "p", text: "Your name, your activity, a phone or WhatsApp number and an e-mail address. Add the website or address if useful. Too much information makes the card unreadable." },
+        { t: "h2", text: "2. Make it readable" },
+        { t: "p", text: "Choose a comfortable text size and good contrast between text and background. A pretty card that is hard to read does not do its job." },
+        { t: "h2", text: "3. Stay consistent with your brand" },
+        { t: "p", text: "Use the same logo, colours and fonts as on your other materials. Your card, website and posters should be recognisable at first glance." },
+        { t: "h2", text: "4. Choose paper and finish" },
+        { t: "p", text: "Paper and finish change how a card feels. Ask for advice based on your activity and the impression you want to give." },
+        { t: "h2", text: "5. Proofread before printing" },
+        { t: "p", text: "Check every digit of your phone number and the spelling of your e-mail address. A mistake on a card printed in bulk is expensive." },
+        { t: "p", text: "Need a business card created from scratch? Tell us about your activity and we will propose a design and an estimate." },
+      ],
+    },
+  },
+  {
+    slug: "identite-visuelle-coherence",
+    date: "2026-12-29",
+    service: "design",
+    fr: {
+      title: "Identité visuelle : pourquoi la cohérence aide votre entreprise",
+      description: "Logo, couleurs, typographies : comment une identité visuelle cohérente rend votre marque reconnaissable et plus professionnelle sur tous vos supports.",
+      blocks: [
+        { t: "p", text: "Votre identité visuelle, c'est la façon dont votre entreprise se montre : son logo, ses couleurs, ses polices et son style. Quand elle est cohérente, on vous reconnaît plus vite et on vous fait plus facilement confiance." },
+        { t: "h2", text: "Les éléments de base" },
+        { t: "ul", items: ["Le logo, simple et lisible, même en petit.", "Deux ou trois couleurs principales, utilisées toujours de la même façon.", "Une ou deux polices pour les titres et les textes.", "Un style d'images et d'illustrations homogène."] },
+        { t: "h2", text: "Pourquoi la cohérence compte" },
+        { t: "p", text: "Si votre carte de visite, votre affiche et votre page de réseaux sociaux ont chacune un style différent, le client ne comprend pas qu'il s'agit de la même entreprise. La répétition crée la reconnaissance." },
+        { t: "h2", text: "La charte graphique" },
+        { t: "p", text: "Une charte graphique rassemble ces règles dans un document : couleurs exactes, tailles du logo, polices à utiliser. Elle permet à toute personne qui travaille pour vous de produire des supports fidèles à votre marque." },
+        { t: "h2", text: "Par où commencer ?" },
+        { t: "p", text: "Pas besoin de tout faire d'un coup. Commencez par un logo solide et vos couleurs, puis déclinez-les sur vos supports les plus utilisés." },
+        { t: "p", text: "Vous voulez créer ou renouveler votre identité visuelle ? Décrivez-nous votre activité, nous vous proposons une direction adaptée." },
+      ],
+    },
+    en: {
+      title: "Visual identity: why consistency helps your business",
+      description: "Logo, colours, typefaces: how a consistent visual identity makes your brand recognisable and more professional across all your materials.",
+      blocks: [
+        { t: "p", text: "Your visual identity is how your business presents itself: its logo, colours, fonts and style. When it is consistent, people recognise you faster and trust you more easily." },
+        { t: "h2", text: "The basic elements" },
+        { t: "ul", items: ["A logo that is simple and readable, even when small.", "Two or three main colours, always used the same way.", "One or two fonts for titles and body text.", "A consistent style of images and illustrations."] },
+        { t: "h2", text: "Why consistency matters" },
+        { t: "p", text: "If your business card, poster and social media page each have a different style, customers do not realise it is the same company. Repetition builds recognition." },
+        { t: "h2", text: "The brand guidelines" },
+        { t: "p", text: "Brand guidelines bring these rules together in one document: exact colours, logo sizes, fonts to use. They let anyone working for you produce materials faithful to your brand." },
+        { t: "h2", text: "Where to start?" },
+        { t: "p", text: "You do not have to do everything at once. Start with a solid logo and your colours, then apply them to your most-used materials." },
+        { t: "p", text: "Want to create or renew your visual identity? Describe your activity and we will propose a suitable direction." },
+      ],
+    },
+  },
+
+    {
+    slug: "personnaliser-t-shirts-equipe",
+    date: "2026-12-29",
+    service: "textile",
+    fr: {
+      title: "Personnaliser des t-shirts pour votre équipe : bien préparer sa commande",
+      description: "Logo, technique de marquage, tailles et quantités : les points à préparer avant de commander des t-shirts ou des objets personnalisés.",
+      blocks: [
+        { t: "p", text: "T-shirts d'équipe, casquettes, tasses ou tote bags : un support personnalisé fait connaître votre marque et renforce l'esprit d'équipe. Une commande bien préparée évite les retards et les mauvaises surprises." },
+        { t: "h2", text: "Un logo de bonne qualité" },
+        { t: "p", text: "Fournissez votre logo dans le fichier le plus net possible : idéalement un fichier vectoriel (PDF, AI, SVG) ou au minimum une image en haute résolution. Une capture d'écran ou une image reçue par messagerie donne souvent un résultat flou." },
+        { t: "h2", text: "Choisir la technique de marquage" },
+        { t: "ul", items: ["La sérigraphie convient aux grandes quantités et aux motifs simples.", "Le flocage donne un rendu en relief, apprécié pour les noms et numéros.", "La broderie est élégante pour les polos et les casquettes.", "L'impression numérique permet des visuels très colorés, même en petites quantités."] },
+        { t: "h2", text: "Tailles, couleurs et quantités" },
+        { t: "p", text: "Faites la liste des tailles avant de commander, en prévoyant un petit nombre de pièces en plus. Précisez la couleur du textile : elle influence le rendu de votre logo." },
+        { t: "h2", text: "Validez la maquette" },
+        { t: "p", text: "Avant la production, vous recevez une maquette. Vérifiez la position, la taille et l'orthographe, puis validez. Les délais sont précisés avec votre devis." },
+        { t: "p", text: "Un projet de t-shirts ou d'objets personnalisés ? Envoyez-nous votre logo et vos quantités, nous vous proposons des options adaptées." },
+      ],
+    },
+    en: {
+      title: "Custom T-shirts for your team: preparing your order",
+      description: "Logo, marking technique, sizes and quantities: what to prepare before ordering custom T-shirts or branded items.",
+      blocks: [
+        { t: "p", text: "Team T-shirts, caps, mugs or tote bags: a customised item promotes your brand and builds team spirit. A well-prepared order avoids delays and unpleasant surprises." },
+        { t: "h2", text: "A good-quality logo" },
+        { t: "p", text: "Provide your logo in the sharpest file you have: ideally a vector file (PDF, AI, SVG) or at least a high-resolution image. A screenshot or an image received through a messaging app often looks blurry once printed." },
+        { t: "h2", text: "Choosing the marking technique" },
+        { t: "ul", items: ["Screen printing suits large quantities and simple designs.", "Flocking gives a raised finish, popular for names and numbers.", "Embroidery looks elegant on polo shirts and caps.", "Digital printing allows very colourful designs, even in small quantities."] },
+        { t: "h2", text: "Sizes, colours and quantities" },
+        { t: "p", text: "List the sizes before ordering and plan a few extra pieces. Specify the fabric colour: it affects how your logo looks." },
+        { t: "h2", text: "Approve the mock-up" },
+        { t: "p", text: "Before production you receive a mock-up. Check position, size and spelling, then approve. Lead times are specified with your quote." },
+        { t: "p", text: "Planning custom T-shirts or branded items? Send us your logo and quantities and we will suggest suitable options." },
+      ],
+    },
+  },
+  {
+    slug: "site-vitrine-efficace",
+    date: "2026-12-29",
+    service: "web",
+    fr: {
+      title: "Un site vitrine efficace : les bases pour convaincre vos visiteurs",
+      description: "Offre claire, affichage mobile, rapidité, contact facile : les fondamentaux d'un site vitrine qui donne envie de vous contacter.",
+      blocks: [
+        { t: "p", text: "Un site vitrine présente votre activité et permet aux clients de vous contacter. Pour être efficace, il doit répondre vite aux questions de ceux qui le visitent." },
+        { t: "h2", text: "Dire clairement ce que vous proposez" },
+        { t: "p", text: "En quelques secondes, le visiteur doit comprendre qui vous êtes, ce que vous vendez et où vous êtes. Une phrase simple en haut de la page vaut mieux qu'un long discours." },
+        { t: "h2", text: "Penser mobile d'abord" },
+        { t: "p", text: "Une grande partie des visiteurs arrive depuis un téléphone. Le texte doit être lisible, les boutons faciles à toucher et les pages légères pour s'afficher vite, même avec une connexion lente." },
+        { t: "h2", text: "Faciliter le contact" },
+        { t: "ul", items: ["Un bouton de contact visible sur chaque page.", "Un lien WhatsApp, très utilisé pour échanger rapidement.", "Vos coordonnées et votre localisation clairement indiquées."] },
+        { t: "h2", text: "Utiliser de vraies photos" },
+        { t: "p", text: "Des photos de vos propres réalisations inspirent plus confiance que des images génériques." },
+        { t: "h2", text: "Penser à être trouvé et à entretenir" },
+        { t: "p", text: "Des titres clairs, des descriptions soignées et un contenu mis à jour aident les moteurs de recherche. Un site demande aussi un minimum de maintenance." },
+        { t: "p", text: "Vous voulez un site ou une application pour votre activité ? Parlez-nous de votre projet." },
+      ],
+    },
+    en: {
+      title: "An effective business website: the basics that convince visitors",
+      description: "Clear offer, mobile display, speed, easy contact: the fundamentals of a website that makes people want to get in touch.",
+      blocks: [
+        { t: "p", text: "A business website presents your activity and lets customers contact you. To work well, it must quickly answer the questions of those who visit." },
+        { t: "h2", text: "Say clearly what you offer" },
+        { t: "p", text: "Within seconds, visitors should understand who you are, what you sell and where you are. One simple sentence at the top of the page beats a long speech." },
+        { t: "h2", text: "Think mobile first" },
+        { t: "p", text: "Many visitors come from a phone. Text must be readable, buttons easy to tap and pages light enough to load quickly, even on a slow connection." },
+        { t: "h2", text: "Make contact easy" },
+        { t: "ul", items: ["A visible contact button on every page.", "A WhatsApp link, widely used for quick conversations.", "Your details and location clearly shown."] },
+        { t: "h2", text: "Use real photos" },
+        { t: "p", text: "Photos of your own work inspire more trust than generic images." },
+        { t: "h2", text: "Be found, and keep it up to date" },
+        { t: "p", text: "Clear titles, careful descriptions and updated content help search engines. A website also needs a minimum of maintenance." },
+        { t: "p", text: "Want a website or an app for your business? Tell us about your project." },
+      ],
+    },
+  },
+  {
+    slug: "ia-petites-entreprises",
+    date: "2026-12-29",
+    service: "ia",
+    fr: {
+      title: "L'intelligence artificielle pour une petite entreprise : par où commencer ?",
+      description: "Réponses aux questions fréquentes, tri des messages, rapports : des usages simples de l'IA pour gagner du temps, et les précautions à prendre.",
+      blocks: [
+        { t: "p", text: "L'intelligence artificielle n'est pas réservée aux grandes entreprises. Bien utilisée, elle automatise des tâches répétitives et vous laisse du temps pour vos clients." },
+        { t: "h2", text: "Des usages simples" },
+        { t: "ul", items: ["Répondre aux questions fréquentes de vos clients.", "Trier et classer les messages reçus.", "Aider à la saisie de données et à la rédaction de rapports.", "Envoyer des rappels automatiques."] },
+        { t: "h2", text: "Commencer petit" },
+        { t: "p", text: "Choisissez une seule tâche qui vous prend du temps chaque semaine, automatisez-la, puis mesurez le gain avant d'aller plus loin." },
+        { t: "h2", text: "Garder un contrôle humain" },
+        { t: "p", text: "Une réponse automatique peut se tromper. Relisez les contenus importants et gardez une personne responsable des décisions." },
+        { t: "h2", text: "Protéger vos données" },
+        { t: "p", text: "Ne partagez pas d'informations sensibles (données clients, informations financières) avec un outil sans savoir comment elles sont utilisées." },
+        { t: "p", text: "Une tâche à automatiser dans votre entreprise ? Décrivez-la-nous, nous étudions ce qui est possible." },
+      ],
+    },
+    en: {
+      title: "Artificial intelligence for a small business: where to start",
+      description: "Answering common questions, sorting messages, reports: simple uses of AI to save time, and the precautions to take.",
+      blocks: [
+        { t: "p", text: "Artificial intelligence is not only for large companies. Used well, it automates repetitive tasks and frees up time for your customers." },
+        { t: "h2", text: "Simple uses" },
+        { t: "ul", items: ["Answering your customers' common questions.", "Sorting and filing incoming messages.", "Helping with data entry and report writing.", "Sending automatic reminders."] },
+        { t: "h2", text: "Start small" },
+        { t: "p", text: "Pick one task that takes you time every week, automate it, then measure the gain before going further." },
+        { t: "h2", text: "Keep a human in control" },
+        { t: "p", text: "An automatic answer can be wrong. Review important content and keep a person responsible for decisions." },
+        { t: "h2", text: "Protect your data" },
+        { t: "p", text: "Do not share sensitive information (customer data, financial details) with a tool without knowing how it is used." },
+        { t: "p", text: "A task to automate in your business? Describe it and we will look at what is possible." },
+      ],
+    },
+  },
+  {
+    slug: "cybersecurite-bonnes-pratiques",
+    date: "2026-12-29",
+    service: "cybersecurite",
+    fr: {
+      title: "Cybersécurité : 6 réflexes simples pour protéger votre entreprise",
+      description: "Mots de passe, double authentification, hameçonnage, mises à jour et sauvegardes : les bases pour réduire les risques.",
+      blocks: [
+        { t: "p", text: "Les petites entreprises sont aussi visées par les attaques informatiques. Quelques habitudes simples réduisent déjà beaucoup les risques." },
+        { t: "h2", text: "1. Un mot de passe différent par compte" },
+        { t: "p", text: "Utilisez des mots de passe longs et uniques. Un gestionnaire de mots de passe aide à ne pas les oublier." },
+        { t: "h2", text: "2. La double authentification" },
+        { t: "p", text: "Activez-la sur vos e-mails, réseaux sociaux et comptes importants : un code supplémentaire est demandé à la connexion." },
+        { t: "h2", text: "3. Se méfier de l'hameçonnage" },
+        { t: "p", text: "Un message urgent qui demande un mot de passe ou un paiement doit éveiller votre méfiance. Vérifiez l'expéditeur avant de cliquer sur un lien." },
+        { t: "h2", text: "4. Faire les mises à jour" },
+        { t: "p", text: "Les mises à jour corrigent des failles connues. Ne les repoussez pas indéfiniment." },
+        { t: "h2", text: "5. Sauvegarder régulièrement" },
+        { t: "p", text: "Gardez une copie de vos fichiers importants sur un support séparé, pour pouvoir les retrouver en cas de panne ou d'attaque." },
+        { t: "h2", text: "6. Limiter les accès" },
+        { t: "p", text: "Chaque personne ne doit accéder qu'à ce dont elle a besoin. Retirez les accès d'un collaborateur qui quitte l'entreprise." },
+        { t: "p", text: "Besoin de faire le point sur la sécurité de vos outils ? Contactez-nous." },
+      ],
+    },
+    en: {
+      title: "Cybersecurity: 6 simple habits to protect your business",
+      description: "Passwords, two-factor authentication, phishing, updates and backups: the basics for reducing risk.",
+      blocks: [
+        { t: "p", text: "Small businesses are also targeted by cyberattacks. A few simple habits already reduce the risks a lot." },
+        { t: "h2", text: "1. A different password for each account" },
+        { t: "p", text: "Use long, unique passwords. A password manager helps you remember them." },
+        { t: "h2", text: "2. Two-factor authentication" },
+        { t: "p", text: "Turn it on for your email, social media and key accounts: an extra code is asked at sign-in." },
+        { t: "h2", text: "3. Beware of phishing" },
+        { t: "p", text: "An urgent message asking for a password or a payment should raise suspicion. Check the sender before clicking a link." },
+        { t: "h2", text: "4. Install updates" },
+        { t: "p", text: "Updates fix known weaknesses. Do not put them off indefinitely." },
+        { t: "h2", text: "5. Back up regularly" },
+        { t: "p", text: "Keep a copy of your important files on a separate device so you can recover them after a failure or an attack." },
+        { t: "h2", text: "6. Limit access" },
+        { t: "p", text: "Each person should only access what they need. Remove access when someone leaves the company." },
+        { t: "p", text: "Want to review the security of your tools? Get in touch." },
+      ],
+    },
+  },
+  {
+    slug: "seo-local-yaounde",
+    date: "2026-12-29",
+    service: "seo",
+    fr: {
+      title: "SEO local : être trouvé par les clients de votre ville",
+      description: "Fiche Google complète, avis authentiques, pages par service et contenu régulier : les bases pour apparaître quand on vous cherche à Yaoundé.",
+      blocks: [
+        { t: "p", text: "Quand un client cherche un service près de chez lui, il tape souvent le nom de sa ville. Le référencement local vous aide à apparaître à ce moment-là." },
+        { t: "h2", text: "Soigner votre fiche Google" },
+        { t: "p", text: "Renseignez le nom, l'adresse, le téléphone, les horaires, les services et des photos. Ces informations doivent être identiques partout où vous apparaissez (site, réseaux sociaux, annuaires)." },
+        { t: "h2", text: "Des avis authentiques" },
+        { t: "p", text: "Invitez vos clients satisfaits à laisser un avis, et répondez-y. N'achetez jamais d'avis : ils sont contraires aux règles des plateformes et nuisent à votre crédibilité." },
+        { t: "h2", text: "Une page par service" },
+        { t: "p", text: "Chaque service mérite sa page, avec un titre clair, une description précise et la mention de votre ville." },
+        { t: "h2", text: "Publier régulièrement" },
+        { t: "p", text: "Des articles utiles, des photos de vos réalisations et des annonces mises à jour montrent que votre activité est vivante." },
+        { t: "h2", text: "Un site agréable sur mobile" },
+        { t: "p", text: "Un site rapide et lisible sur téléphone est mieux perçu par les visiteurs comme par les moteurs de recherche." },
+        { t: "p", text: "Envie d'être mieux visible ? Parlez-nous de votre activité, nous vous proposons un plan simple." },
+      ],
+    },
+    en: {
+      title: "Local SEO: getting found by customers in your city",
+      description: "A complete Google profile, genuine reviews, a page per service and regular content: the basics to appear when people search for you in Yaoundé.",
+      blocks: [
+        { t: "p", text: "When customers look for a service nearby, they often type their city. Local SEO helps you appear at that moment." },
+        { t: "h2", text: "Complete your Google profile" },
+        { t: "p", text: "Fill in your name, address, phone number, hours, services and photos. This information should be identical everywhere you appear (website, social media, directories)." },
+        { t: "h2", text: "Genuine reviews" },
+        { t: "p", text: "Invite satisfied customers to leave a review, and reply to them. Never buy reviews: they go against platform rules and damage your credibility." },
+        { t: "h2", text: "One page per service" },
+        { t: "p", text: "Each service deserves its own page, with a clear title, a precise description and a mention of your city." },
+        { t: "h2", text: "Publish regularly" },
+        { t: "p", text: "Useful articles, photos of your work and up-to-date announcements show that your business is active." },
+        { t: "h2", text: "A site that works well on mobile" },
+        { t: "p", text: "A fast site that reads well on a phone is better regarded by visitors and by search engines." },
+        { t: "p", text: "Want to be more visible? Tell us about your business and we will suggest a simple plan." },
+      ],
+    },
+  },
+];
+
+export function formatDate(iso: string, lang: "fr" | "en") {
+  return new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
+}

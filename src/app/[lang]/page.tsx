@@ -7,6 +7,8 @@ import { Partners } from "@/components/Partners";
 import Advantages from "@/components/Advantages";
 import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
+import ValueProposition from "@/components/ValueProposition";
+import Process from "@/components/Process";
 
 export default async function Home({
   params,
@@ -56,7 +58,9 @@ export default async function Home({
         </div>
       </section>
 
-      <Services services={dict.services} />
+      <ValueProposition lang={lang} />
+<Services services={dict.services} lang={lang} />
+<Process lang={lang} />
       <Advantages lang={lang} />
             <Partners lang={lang} />
 
