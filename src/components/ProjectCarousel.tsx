@@ -5,6 +5,8 @@ import Image from "next/image";
 
 type Item = { id: string; image: string; title: string };
 
+const AUTOPLAY_MS = 5000; // délai avant de passer à l'image suivante (5 secondes)
+
 export function ProjectCarousel({
   items,
   prevLabel,
@@ -17,7 +19,10 @@ export function ProjectCarousel({
   closeLabel?: string;
 }) {
   const ref = useRef<HTMLUListElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const lastTouch = useRef(0);
   const [open, setOpen] = useState<number | null>(null);
+  const [visible, setVisible] = useState(false);
 
   const scroll = (dir: 1 | -1) => {
     const el = ref.current;
@@ -29,6 +34,33 @@ export function ProjectCarousel({
     (dir: 1 | -1) => setOpen((i) => (i === null ? i : (i + dir + items.length) % items.length)),
     [items.length],
   );
+
+  // Le carousel ne tourne que s'il est visible à l'écran
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.3 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Rotation automatique : toutes les 5 s, sauf si une image est ouverte en grand
+  useEffect(() => {
+    if (open !== null || !visible || items.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      const el = ref.current;
+      const first = el?.children[0] as HTMLElement | undefined;
+      if (!el || !first) return;
+      if (Date.now() - lastTouch.current < 3000) return; // la personne est en train de faire défiler
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 4) return;
+      const stepPx = first.offsetWidth + 16;
+      const next = el.scrollLeft >= max - 4 ? 0 : Math.min(max, (Math.round(el.scrollLeft / stepPx) + 1) * stepPx);
+      el.scrollTo({ left: next, behavior: "smooth" });
+    }, AUTOPLAY_MS);
+    return () => window.clearInterval(id);
+  }, [open, visible, items.length]);
 
   // Fenêtre agrandie : clavier + blocage du défilement de la page
   useEffect(() => {
@@ -55,9 +87,11 @@ export function ProjectCarousel({
   const current = open !== null ? items[open] : null;
 
   return (
-    <div className="relative">
+    <div className="relative" ref={wrapRef}>
       <ul
         ref={ref}
+        onPointerDown={() => (lastTouch.current = Date.now())}
+        onWheel={() => (lastTouch.current = Date.now())}
         className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((p, i) => (

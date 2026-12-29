@@ -47,3 +47,46 @@ html {
   .kba-float, .kba-pulse, .kba-draw { animation: none; }
   .reveal-hidden { opacity: 1; transform: none; }
 }
+/* ===== Animations (suite) ===== */
+html { scroll-padding-top: 5rem; }
+
+/* Entrée de chaque page (fichier template.tsx) */
+@keyframes kba-page-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.kba-page { animation: kba-page-in .55s cubic-bezier(.2,.8,.2,1) both; }
+.kba-rise { animation: kba-page-in .8s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Variantes de Reveal : d'où arrive la carte */
+.reveal-hidden.reveal-left { transform: translateX(-48px) scale(0.96); }
+.reveal-hidden.reveal-right { transform: translateX(48px) scale(0.96); }
+.reveal-hidden.reveal-zoom { transform: scale(0.82); }
+
+/* Boutons : reflet qui passe + effet d'appui au doigt */
+@keyframes kba-shine { 0% { transform: translateX(-130%); } 60%,100% { transform: translateX(130%); } }
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.5) 50%, transparent 70%); transform: translateX(-130%); animation: kba-shine 3.6s ease-in-out infinite; pointer-events: none; }
+.btn-press { transition: transform .15s ease; }
+.btn-press:active { transform: scale(.94); }
+
+/* Taches de couleur qui dérivent doucement (accueil) */
+@keyframes kba-blob { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-24px) scale(1.15); } }
+.kba-blob { animation: kba-blob 9s ease-in-out infinite; }
+
+/* Fenêtre d'article (blog) */
+@keyframes kba-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kba-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes kba-sheet-in { from { opacity: 0; transform: translateY(48px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes kba-sheet-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(48px) scale(.97); } }
+.kba-fade-in { animation: kba-fade-in .35s ease both; }
+.kba-fade-out { animation: kba-fade-out .25s ease both; }
+.kba-sheet-in { animation: kba-sheet-in .45s cubic-bezier(.2,.8,.2,1) both; }
+.kba-sheet-out { animation: kba-sheet-out .25s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kba-page, .kba-rise, .btn-shine::after, .kba-blob { animation: none; }
+  .reveal-hidden.reveal-left, .reveal-hidden.reveal-right, .reveal-hidden.reveal-zoom { transform: none; opacity: 1; }
+}
+
+/* Bandeau de texte qui défile (page À propos) */
+@keyframes kba-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.kba-marquee { width: max-content; animation: kba-marquee 24s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .kba-marquee { animation: none; } }

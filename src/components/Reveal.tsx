@@ -2,14 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Fait apparaître son contenu (en glissant vers le haut) quand il entre à l'écran.
+type From = "up" | "left" | "right" | "zoom";
+
+// Fait apparaître son contenu quand il entre à l'écran.
+// from : d'où arrive l'élément (en bas, à gauche, à droite, ou en zoom)
 export default function Reveal({
   children,
   delay = 0,
+  from = "up",
   className = "",
 }: {
   children: React.ReactNode;
   delay?: number; // en millisecondes, pour décaler les cartes les unes après les autres
+  from?: From;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -30,7 +35,7 @@ export default function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.12 },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -39,7 +44,7 @@ export default function Reveal({
   return (
     <div
       ref={ref}
-      className={`${state === "hidden" ? "reveal-hidden" : "reveal-shown"} ${className}`}
+      className={`${state === "hidden" ? `reveal-hidden reveal-${from}` : "reveal-shown"} ${className}`}
       style={{ transitionDelay: state === "shown" ? `${delay}ms` : "0ms" }}
     >
       {children}

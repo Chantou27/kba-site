@@ -1,5 +1,6 @@
 import { content } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
+import Reveal from "@/components/Reveal";
 
 const EXTRA_FAQ = {
   fr: [
@@ -42,55 +43,33 @@ const EXTRA_FAQ = {
 
 export default function Faq({ lang }: { lang: Locale }) {
   const t = content[lang].faq;
-  const extras = EXTRA_FAQ[lang];
-
-  // Évite les doublons si une question existe déjà dans content[lang].faq
-  const existingQuestions = new Set(t.items.map((item) => item.q.toLowerCase()));
-  const items = [
-    ...t.items,
-    ...extras.filter((item) => !existingQuestions.has(item.q.toLowerCase())),
-  ];
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  };
+  // Les questions de content.ts, puis les questions supplémentaires
+  const items = [...t.items, ...EXTRA_FAQ[lang]];
 
   return (
-    <section id="faq" className="bg-card px-4 py-20 md:py-28">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
+    <section className="bg-card px-4 py-20 md:py-28">
       <div className="mx-auto max-w-3xl">
-        <div className="mb-10 text-center">
+        <Reveal className="mb-10 text-center">
           <h2 className="text-3xl font-extrabold md:text-5xl">{t.title}</h2>
           <p className="mx-auto mt-4 max-w-2xl text-muted">{t.subtitle}</p>
-        </div>
+        </Reveal>
 
         <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-background">
-          {items.map((item) => (
-            <details key={item.q} className="group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left font-semibold marker:hidden [&::-webkit-details-marker]:hidden">
-                <span>{item.q}</span>
-                <span
-                  aria-hidden="true"
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-magenta text-xl leading-none text-white transition group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="px-6 pb-6 leading-relaxed text-muted">{item.a}</p>
-            </details>
+          {items.map((item, i) => (
+            <Reveal key={item.q} from={i % 2 ? "right" : "left"} delay={Math.min(i, 5) * 60}>
+              <details className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left font-semibold marker:hidden [&::-webkit-details-marker]:hidden">
+                  <span>{item.q}</span>
+                  <span
+                    aria-hidden="true"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-magenta text-xl leading-none text-white transition group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="px-6 pb-6 leading-relaxed text-muted">{item.a}</p>
+              </details>
+            </Reveal>
           ))}
         </div>
       </div>

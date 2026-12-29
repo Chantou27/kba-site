@@ -15,15 +15,16 @@ export type Post = {
   slug: string;
   date: string;
   service: string;
+  image?: string; // image de couverture (dans public/blog/), facultative
   fr: PostContent;
   en: PostContent;
 };
-
 export const posts: Post[] = [
   {
-    slug: "preparer-fichier-impression",
+        slug: "preparer-fichier-impression",
     date: "2026-12-29",
     service: "impression",
+    image: "/blog/preparer-fichier-impression.png",
     fr: {
       title: "Préparer un fichier pour l'impression : les 5 points à vérifier",
       description: "Format, fonds perdus, couleurs CMJN, résolution et polices : les points à vérifier avant d'envoyer un fichier à l'imprimeur pour éviter les mauvaises surprises.",
@@ -62,9 +63,10 @@ export const posts: Post[] = [
     },
   },
   {
-    slug: "conseils-carte-de-visite",
+        slug: "conseils-carte-de-visite",
     date: "2026-12-29",
     service: "impression",
+    image: "/blog/conseils-carte-de-visite.png",
     fr: {
       title: "Carte de visite : 5 conseils pour qu'elle serve vraiment",
       description: "Informations essentielles, lisibilité, cohérence avec votre logo, papier et finition : 5 conseils pour une carte de visite professionnelle qui donne envie de vous appeler.",
@@ -103,9 +105,10 @@ export const posts: Post[] = [
     },
   },
   {
-    slug: "identite-visuelle-coherence",
+        slug: "identite-visuelle-coherence",
     date: "2026-12-29",
     service: "design",
+    image: "/blog/identite-visuelle-coherence.png",
     fr: {
       title: "Identité visuelle : pourquoi la cohérence aide votre entreprise",
       description: "Logo, couleurs, typographies : comment une identité visuelle cohérente rend votre marque reconnaissable et plus professionnelle sur tous vos supports.",
@@ -141,9 +144,10 @@ export const posts: Post[] = [
   },
 
     {
-    slug: "personnaliser-t-shirts-equipe",
+       slug: "personnaliser-t-shirts-equipe",
     date: "2026-12-29",
     service: "textile",
+    image: "/blog/personnaliser-t-shirts-equipe.png",
     fr: {
       title: "Personnaliser des t-shirts pour votre équipe : bien préparer sa commande",
       description: "Logo, technique de marquage, tailles et quantités : les points à préparer avant de commander des t-shirts ou des objets personnalisés.",
@@ -181,6 +185,7 @@ export const posts: Post[] = [
     slug: "site-vitrine-efficace",
     date: "2026-12-29",
     service: "web",
+    image: "/blog/site-vitrine-efficace.png",
     fr: {
       title: "Un site vitrine efficace : les bases pour convaincre vos visiteurs",
       description: "Offre claire, affichage mobile, rapidité, contact facile : les fondamentaux d'un site vitrine qui donne envie de vous contacter.",
@@ -222,6 +227,7 @@ export const posts: Post[] = [
     slug: "ia-petites-entreprises",
     date: "2026-12-29",
     service: "ia",
+    image: "/blog/ia-petites-entreprises.png",
     fr: {
       title: "L'intelligence artificielle pour une petite entreprise : par où commencer ?",
       description: "Réponses aux questions fréquentes, tri des messages, rapports : des usages simples de l'IA pour gagner du temps, et les précautions à prendre.",
@@ -256,9 +262,10 @@ export const posts: Post[] = [
     },
   },
   {
-    slug: "cybersecurite-bonnes-pratiques",
+        slug: "cybersecurite-bonnes-pratiques",
     date: "2026-12-29",
     service: "cybersecurite",
+    image: "/blog/cybersecurite-bonnes-pratiques.png",
     fr: {
       title: "Cybersécurité : 6 réflexes simples pour protéger votre entreprise",
       description: "Mots de passe, double authentification, hameçonnage, mises à jour et sauvegardes : les bases pour réduire les risques.",
@@ -301,9 +308,10 @@ export const posts: Post[] = [
     },
   },
   {
-    slug: "seo-local-yaounde",
+        slug: "seo-local-yaounde",
     date: "2026-12-29",
     service: "seo",
+    image: "/blog/seo-local-yaounde.png",
     fr: {
       title: "SEO local : être trouvé par les clients de votre ville",
       description: "Fiche Google complète, avis authentiques, pages par service et contenu régulier : les bases pour apparaître quand on vous cherche à Yaoundé.",

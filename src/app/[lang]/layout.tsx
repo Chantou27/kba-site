@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Header } from "@/components/Header";
+import ScrollProgress from "@/components/ScrollProgress";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -52,6 +53,7 @@ export default async function RootLayout({
 
         
       >
+        <ScrollProgress />
         <Header lang={lang} dict={dict} />
         <main className="flex-1">{children}</main>
         <Footer lang={lang} dict={dict} />
