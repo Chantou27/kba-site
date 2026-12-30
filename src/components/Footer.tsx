@@ -19,9 +19,7 @@ export function Footer({
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
         {/* Colonne 1 : Marque */}
         <div className="space-y-4">
-          <div className="inline-block rounded-2xl bg-white/15 p-3 backdrop-blur">
-            <Logo />
-          </div>
+          <Logo variant="footer" />
           <p className="text-sm font-semibold uppercase tracking-wider text-or">
             {dict.hero.tagline}
           </p>
@@ -37,10 +35,27 @@ export function Footer({
           </h2>
           <ul className="space-y-2.5 text-base">
             {[
-              { href: `/${lang}`, label: dict.nav.home }, { href: `/${lang}/services`, label: dict.nav.services },
-              { href: `/${lang}/realisations`, label: dict.nav.work }, { href: `/${lang}/a-propos`, label: dict.nav.about },
-              { href: `/${lang}/contact`, label: dict.nav.contact }, ].map((item) => ( <li key={item.href}> <Link href={item.href} className="group flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2 text-white/90 transition-all duration-200 hover:translate-x-1 hover:bg-violet hover:text-white" > <ArrowRight className="h-4 w-4 text-or transition group-hover:translate-x-0.5" /> <span>{item.label}</span> </Link> </li> ))} <li className="pt-2"> <Link href={`/${lang}/devis`}
-                className="inline-flex items-center gap-2 rounded-full bg-or px-6 py-3 text-sm font-bold text-[#1f0a38] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
+              { href: `/${lang}`, label: dict.nav.home },
+              { href: `/${lang}/services`, label: dict.nav.services },
+              { href: `/${lang}/realisations`, label: dict.nav.work },
+              { href: `/${lang}/blog`, label: "Blog" },
+              { href: `/${lang}/a-propos`, label: dict.nav.about },
+              { href: `/${lang}/contact`, label: dict.nav.contact },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="group flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2 text-white/90 transition-all duration-200 hover:translate-x-1 hover:bg-violet hover:text-white"
+                >
+                  <ArrowRight className="h-4 w-4 text-or transition group-hover:translate-x-0.5" />
+                  <span>{item.label}</span>
+                </Link>
+              </li>
+            ))}
+            <li className="pt-2">
+              <Link
+                href={`/${lang}/devis`}
+                className="btn-shine btn-press inline-flex items-center gap-2 rounded-full bg-or px-6 py-3 text-sm font-bold text-[#1f0a38] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
               >
                 {dict.nav.quote}
                 <ArrowRight className="h-4 w-4" />

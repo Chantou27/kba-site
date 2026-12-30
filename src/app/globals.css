@@ -43,10 +43,7 @@ html {
 .kba-pulse { animation: kba-pulse 2.4s ease-out infinite; }
 .kba-draw { transform-origin: left; animation: kba-draw 1.6s ease-out both; }
 
-@media (prefers-reduced-motion: reduce) {
-  .kba-float, .kba-pulse, .kba-draw { animation: none; }
-  .reveal-hidden { opacity: 1; transform: none; }
-}
+
 /* ===== Animations (suite) ===== */
 html { scroll-padding-top: 5rem; }
 
@@ -81,12 +78,5 @@ html { scroll-padding-top: 5rem; }
 .kba-sheet-in { animation: kba-sheet-in .45s cubic-bezier(.2,.8,.2,1) both; }
 .kba-sheet-out { animation: kba-sheet-out .25s ease both; }
 
-@media (prefers-reduced-motion: reduce) {
-  .kba-page, .kba-rise, .btn-shine::after, .kba-blob { animation: none; }
-  .reveal-hidden.reveal-left, .reveal-hidden.reveal-right, .reveal-hidden.reveal-zoom { transform: none; opacity: 1; }
-}
 
-/* Bandeau de texte qui défile (page À propos) */
-@keyframes kba-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.kba-marquee { width: max-content; animation: kba-marquee 24s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .kba-marquee { animation: none; } }
+

@@ -47,7 +47,6 @@ export function ProjectCarousel({
   // Rotation automatique : toutes les 5 s, sauf si une image est ouverte en grand
   useEffect(() => {
     if (open !== null || !visible || items.length < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
       const el = ref.current;
       const first = el?.children[0] as HTMLElement | undefined;

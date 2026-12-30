@@ -23,7 +23,7 @@ export default function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+        if (!("IntersectionObserver" in window) || el.getBoundingClientRect().top < window.innerHeight * 0.9) {
       setState("shown");
       return;
     }
